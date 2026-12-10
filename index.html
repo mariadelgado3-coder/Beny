@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogos Educativos</title>
+  <style>
+
+    .imagem-topo {
+        display: block;
+        max-width: 100%;
+        width: auto;
+        max-height: 240px;
+        height: auto;
+        margin: 0 auto 1.25rem auto;
+        border-radius: var(--raio);
+        object-fit: cover;
+    }
+
+    :root {
+      --cor-fundo: #f4f7fb;
+      --cor-cartao: #ffffff;
+      --cor-primaria: #2563eb;
+      --cor-primaria-hover: #1d4ed8;
+      --cor-texto: #1e293b;
+      --cor-subtexto: #475569;
+      --cor-borda: #cbd5e1;
+      --raio: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--cor-fundo);
+      color: var(--cor-texto);
+      line-height: 1.5;
+      padding: 2rem 1rem;
+    }
+
+    header {
+      max-width: 960px;
+      margin: 0 auto 2.5rem auto;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      color: var(--cor-primaria);
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: var(--cor-subtexto);
+      font-size: 1.1rem;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Cada categoria / secção */
+    .seccao {
+      margin-bottom: 3rem;
+    }
+
+    .titulo-seccao {
+      font-size: 1.4rem;
+      color: var(--cor-texto);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--cor-borda);
+    }
+
+    /* Grelha responsiva de cartões */
+    .grelha-jogos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .cartao {
+      background-color: var(--cor-cartao);
+      border-radius: var(--raio);
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cartao:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .icone {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto 0.75rem auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icone img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .cartao h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .cartao p {
+      color: var(--cor-subtexto);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .botao {
+      display: inline-block;
+      text-align: center;
+      background-color: var(--cor-primaria);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      transition: background-color 0.2s ease;
+    }
+
+    .botao:hover {
+      background-color: var(--cor-primaria-hover);
+    }
+
+    footer {
+      max-width: 960px;
+      margin: 3rem auto 0 auto;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--cor-subtexto);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="icones/site_capa_beny.jpeg" alt="Ilustração de topo" class="imagem-topo">
+    <h1>Os Meus Jogos Educativos</h1>
+    <p>Escolhe uma categoria e uma atividade para começar a jogar.</p>
+  </header>
+
+  <main>
+
+    <!-- Categoria 1 -->
+    <section class="seccao">
+      <h2 class="titulo-seccao">Puzles</h2>
+
+      <div class="grelha-jogos">
+        <article class="cartao">
+          <div>
+            <div class="icone">
+              <img src="icones/beny1.jpeg" alt="Ícone de puzle">
+            </div>
+            <h3>1 - A Beny</h3>
+            <p>Monta o puzle.</p>
+          </div>
+          <a href="https://puzzlegenio.com/pt/jigsaw-puzzle-maker/play/AgqTOmgf?via=copy" class="botao" target="_blank">Jogar</a>
+        </article>
+
+        <article class="cartao">
+          <div>
+            <div class="icone">
+              <img src="icones/filipa1.jpeg" alt="Ícone de puzle">
+            </div>
+            <h3>2 - A mãe</h3>
+            <p>Monta o puzle.</p>
+          </div>
+          <a href="https://puzzlegenio.com/pt/jigsaw-puzzle-maker/play/nGLmsU53?via=copy" class="botao" target="_blank">Jogar</a>
+        </article>
+
+        <article class="cartao">
+          <div>
+            <div class="icone">
+              <img src="icones/frozen.JPG" alt="Ícone de puzle">
+            </div>
+            <h3>3 - A frozen</h3>
+            <p>Monta o puzle.</p>
+          </div>
+          <a href="https://puzzlegenio.com/pt/jigsaw-puzzle-maker/play/3kQw8KmC?via=copy" class="botao" target="_blank">Jogar</a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Categoria 2 -->
+    <section class="seccao">
+      <h2 class="titulo-seccao">Números</h2>
+
+      <div class="grelha-jogos">
+        <article class="cartao">
+          <div>
+            <div class="icone">
+              <img src="icones/ordenacao1.png" alt="Ícone de Ordenação 1">
+            </div>
+            <h3>1 - Números</h3>
+            <p>Ordena os números.</p>
+          </div>
+          <a href="Numeros.html" class="botao" target="_blank">Jogar</a>
+        </article>
+
+
+
+      </div>
+    </section>
+
+        <!-- Categoria 3 -->
+    <section class="seccao">
+      <h2 class="titulo-seccao">Letras</h2>
+
+      <div class="grelha-jogos">
+        <article class="cartao">
+          <div>
+            <div class="icone">
+              <img src="icones/vogais.PNG" alt="Ícone de Ordenação 1">
+            </div>
+            <h3>1 - Ordenação 1</h3>
+            <p>Ordena as letras.</p>
+          </div>
+          <a href="Vogais.html" class="botao" target="_blank">Jogar</a>
+        </article>
+
+ 
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Atividades interativas</p>
+  </footer>
+
+</body>
+</html>
