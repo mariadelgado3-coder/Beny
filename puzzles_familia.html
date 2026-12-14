@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puzzles</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.6;
+            padding: 32px 16px 64px;
+        }
+
+        .page-container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        /* Cabeçalho da página (semelhante ao topo da atividade Page) */
+        .page-header {
+            background: #ffffff;
+            padding: 28px 32px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 28px;
+        }
+
+        .page-header h1 {
+            font-size: 1.8rem;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: #475569;
+            font-size: 1rem;
+        }
+
+        /* Cada bloco corresponde a uma atividade incorporada na Page */
+        .activity-card {
+            background: #ffffff;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            padding: 24px 28px;
+            margin-bottom: 28px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+
+        .activity-header {
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .activity-header h2 {
+            font-size: 1.25rem;
+            color: #0f172a;
+            margin-bottom: 4px;
+        }
+
+        .activity-header p {
+            font-size: 0.95rem;
+            color: #64748b;
+        }
+
+        .iframe-wrapper {
+            width: 100%;
+            height: 620px; /* Ajusta a altura conforme o puzzle precisar */
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #f8fafc;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 16px 10px 40px;
+            }
+
+            .page-header,
+            .activity-card {
+                padding: 18px;
+            }
+
+            .iframe-wrapper {
+                height: 520px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-container">
+        <header class="page-header">
+            <h1>A Familia</h1>
+            <p>Resolve cada um dos puzzles.</p>
+        </header>
+
+        <!-- Bloco 1 -->
+        <section class="activity-card">
+            <div class="activity-header">
+                <h2>1. A Madalena</h2>
+                <p>Este puzzle tem 12 peças.</p>
+            </div>
+            <div class="iframe-wrapper">
+                <iframe src="puzzles/puzzle4.html" loading="lazy" allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <!-- Bloco 2 -->
+        <section class="activity-card">
+            <div class="activity-header">
+                <h2>2. A Beny</h2>
+                <p>Este puzzle tem 12 peças.</p>
+            </div>
+            <div class="iframe-wrapper">
+                <iframe src="puzzles/puzzle5.html" loading="lazy" allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <!-- Bloco 3 -->
+        <section class="activity-card">
+            <div class="activity-header">
+                <h2>3. A Filipa</h2>
+                <p>Este puzzle tem 20 peças.</p>
+            </div>
+            <div class="iframe-wrapper">
+                <iframe src="puzzles/puzzle6.html" loading="lazy" allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <!-- Bloco 4 -->
+        <section class="activity-card">
+            <div class="activity-header">
+                <h2>4. O Nuno</h2>
+                <p>Este puzzle tem 36 peças.</p>
+            </div>
+            <div class="iframe-wrapper">
+                <iframe src="puzzles/puzzle7.html" loading="lazy" allowfullscreen></iframe>
+            </div>
+        </section>
+        <!-- Copia um <section class="activity-card"> inteiro por cada puzzle adicional -->
+    </div>
+
+</body>
+</html>
