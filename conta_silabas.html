@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade Interativa - Escolha Múltipla</title>
+    <style>
+        /* Estilo inspirado no Lumi / H5P (limpo, acessível para tablet e crianças) */
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #1557b0;
+            --bg-page: #f0f4f8;
+            --card-bg: #ffffff;
+            --text-main: #2c3e50;
+            --border-light: #dce4ec;
+            --correct-bg: #d4edda;
+            --correct-border: #28a745;
+            --correct-text: #155724;
+            --wrong-bg: #f8d7da;
+            --wrong-border: #dc3545;
+            --wrong-text: #721c24;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            margin: 0;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .h5p-container {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 760px;
+            border-radius: 16px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border-light);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Cabeçalho e barra de progresso */
+        .h5p-header {
+            background: #f8fafc;
+            padding: 14px 24px;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #546e7a;
+            font-size: 1rem;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        /* Área da Pergunta */
+        .question-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Imagem e Som lado a lado ("junto") */
+        .media-box {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 18px;
+            width: 100%;
+        }
+
+        .question-image {
+            max-width: 220px;
+            max-height: 220px;
+            border-radius: 12px;
+            border: 2px solid var(--border-light);
+            object-fit: contain;
+            background: #fff;
+            padding: 6px;
+        }
+
+        /* Botão de Som estilo H5P */
+        .audio-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 14px 26px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 10px rgba(26, 115, 232, 0.3);
+            transition: transform 0.15s, background-color 0.2s;
+        }
+
+        .audio-btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .audio-btn:active {
+            transform: scale(0.96);
+        }
+
+        .audio-btn.playing {
+            background-color: #0d9488;
+            animation: pulse 1.2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.5); }
+            70% { box-shadow: 0 0 0 12px rgba(13, 148, 136, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0); }
+        }
+
+        .question-text {
+            font-size: 1.45rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 8px 0 22px 0;
+            color: #1e293b;
+        }
+
+        /* Grelha de 4 Opções (apenas texto) */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            width: 100%;
+        }
+
+        @media (max-width: 550px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .option-btn {
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 18px 16px;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #334155;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 68px;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #eff6ff;
+            transform: translateY(-2px);
+        }
+
+        .option-btn.selected {
+            border-color: var(--primary);
+            background: #dbeafe;
+            color: #1e3a8a;
+        }
+
+        .option-btn.correct {
+            background: var(--correct-bg) !important;
+            border-color: var(--correct-border) !important;
+            color: var(--correct-text) !important;
+        }
+
+        .option-btn.wrong {
+            background: var(--wrong-bg) !important;
+            border-color: var(--wrong-border) !important;
+            color: var(--wrong-text) !important;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        /* Feedback e Rodapé */
+        .feedback-banner {
+            margin-top: 20px;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            text-align: center;
+            width: 100%;
+            display: none;
+        }
+
+        .feedback-banner.show {
+            display: block;
+        }
+
+        .feedback-banner.ok {
+            background: var(--correct-bg);
+            color: var(--correct-text);
+            border: 1px solid var(--correct-border);
+        }
+
+        .feedback-banner.err {
+            background: var(--wrong-bg);
+            color: var(--wrong-text);
+            border: 1px solid var(--wrong-border);
+        }
+
+        .h5p-footer {
+            padding: 16px 24px;
+            background: #f8fafc;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .action-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 24px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .action-btn:hover:not(:disabled) {
+            background: var(--primary-dark);
+        }
+
+        .action-btn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .action-btn.next {
+            background: #10b981;
+        }
+
+        .action-btn.next:hover {
+            background: #059669;
+        }
+
+        /* Ecrã Final de Resultados (estilo Lumi) */
+        .results-screen {
+            padding: 32px 24px;
+            text-align: center;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stars-display {
+            font-size: 3.2rem;
+            margin: 10px 0;
+            letter-spacing: 6px;
+        }
+
+        .score-box {
+            background: #f1f5f9;
+            border: 2px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 20px 32px;
+            margin: 18px 0;
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .score-big {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-around;
+            font-size: 1.2rem;
+            font-weight: 700;
+            padding-top: 12px;
+            border-top: 1px solid #cbd5e1;
+        }
+
+        .stat-correct { color: #16a34a; }
+        .stat-wrong { color: #dc2626; }
+
+        /* Lista de revisão no final */
+        .review-list {
+            width: 100%;
+            text-align: left;
+            margin-top: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .review-item {
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .review-item.ok {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #166534;
+        }
+
+        .review-item.err {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body>
+
+<div class="h5p-container">
+    <!-- Cabeçalho -->
+    <div class="h5p-header">
+        <span id="headerTitle">Escolha Múltipla</span>
+        <span id="questionCounter">Questão 1 de 5</span>
+    </div>
+    <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBar"></div>
+    </div>
+
+    <!-- Área do Quiz -->
+    <div id="quizArea">
+        <div class="question-body">
+            <!-- Imagem e Som juntos -->
+            <div class="media-box">
+                <img id="questionImage" class="question-image" src="" alt="Imagem da pergunta">
+                
+                <button id="playAudioBtn" class="audio-btn" type="button">
+                    <span>🔊</span> <span id="audioBtnLabel">Ouvir</span>
+                </button>
+                <audio id="questionAudio" preload="auto"></audio>
+            </div>
+
+            <!-- Texto da pergunta -->
+            <div id="questionText" class="question-text"></div>
+
+            <!-- 4 Opções (apenas texto) -->
+            <div id="optionsGrid" class="options-grid"></div>
+
+            <!-- Feedback imediato -->
+            <div id="feedbackBanner" class="feedback-banner"></div>
+        </div>
+
+        <div class="h5p-footer">
+            <button id="checkBtn" class="action-btn" type="button" disabled>Verificar</button>
+            <button id="nextBtn" class="action-btn next" type="button" style="display: none;">Seguinte ➔</button>
+        </div>
+    </div>
+
+    <!-- Ecrã de Resultados Finais -->
+    <div id="resultsScreen" class="results-screen">
+        <h2>Atividade Concluída!</h2>
+        <div id="starsDisplay" class="stars-display"></div>
+        
+        <div class="score-box">
+            <div id="scoreBig" class="score-big">0 / 5</div>
+            <div class="stats-row">
+                <span class="stat-correct">✔ Certas: <span id="totalCorrect">0</span></span>
+                <span class="stat-wrong">✖ Erradas: <span id="totalWrong">0</span></span>
+            </div>
+        </div>
+
+        <div id="reviewList" class="review-list"></div>
+
+        <div style="margin-top: 24px;">
+            <button id="restartBtn" class="action-btn" type="button">↻ Repetir Atividade</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    /* =========================================================================
+       CONFIGURAÇÃO DAS PERGUNTAS
+       - Podes copiar e colar blocos { ... }, para aumentar o número de perguntas,
+         ou apagar blocos para diminuir.
+       - 'correta': 0 = 1ª opção ("1"), 1 = 2ª opção ("2"), 2 = 3ª opção ("3"), 3 = 4ª opção ("4")
+       ========================================================================= */
+    const perguntas = [
+        {
+            pergunta: "Quantas sílabas tem a palavra morango?",
+            imagem: "icones/morango.png",
+            som: "audio/s_morango.m4a",
+            opcoes: ["1", "2", "3", "4"],
+            correta: 2 // "3" (mo-ran-go)
+        },
+        {
+            pergunta: "Quantas sílabas tem a palavra alho?",
+            imagem: "icones/alho.png",
+            som: "audio/s_alho.m4a",
+            opcoes: ["1", "2", "3", "4"],
+            correta: 1 // "2" (a-lho)
+        },
+        {
+            pergunta: "Quantas sílabas tem a palavra ananás?",
+            imagem: "icones/ananas.png",
+            som: "audio/s_ananas.m4a",
+            opcoes: ["1", "2", "3", "4"],
+            correta: 2 // "3" (a-na-nás)
+        },
+        {
+            pergunta: "Quantas sílabas tem a palavra banana?",
+            imagem: "icones/banana.png",
+            som: "audio/s_banana.m4a",
+            opcoes: ["1", "2", "3", "4"],
+            correta: 2 // "3" (ba-na-na)
+        },
+        {
+            pergunta: "Quantas sílabas tem a palavra laranja?",
+            imagem: "icones/laranja.png",
+            som: "audio/s_laranja.m4a",
+            opcoes: ["1", "2", "3", "4"],
+            correta: 2 // "3" (la-ran-ja)
+        },
+        {
+            pergunta: "Quantas sílabas tem a palavra uvas?",
+            imagem: "icones/uvas.png",
+            som: "audio/s_uvas.m4a",
+            opcoes: ["1", "2", "3", "4"],
+            correta: 1 // "2" (u-vas)
+        },
+        {
+            pergunta: "Quantas sílabas tem a palavra melancia?",
+            imagem: "icones/melancia.png",
+            som: "audio/s_melancia.m4a",
+            opcoes: ["1", "2", "3", "4"],
+            correta: 3 // "4" (me-lan-ci-a)
+        },
+        {
+            pergunta: "Quantas sílabas tem a palavra pão?",
+            imagem: "icones/pao.png",
+            som: "audio/s_pao.m4a",
+            opcoes: ["1", "2", "3", "4"],
+            correta: 0 // "1" (pão)
+        }
+    ];
+
+    function baralharArray(array) {
+        const copia = [...array];
+        for (let i = copia.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copia[i], copia[j]] = [copia[j], copia[i]];
+        }
+        return copia;
+    }
+
+    // Variáveis de estado
+    let perguntasAtivas = [];
+    let indiceAtual = 0;
+    let opcaoSelecionada = null;
+    let certas = 0;
+    let erradas = 0;
+    let historico = [];
+
+    // Elementos do DOM
+    const questionCounter = document.getElementById('questionCounter');
+    const progressBar = document.getElementById('progressBar');
+    const questionImage = document.getElementById('questionImage');
+    const questionAudio = document.getElementById('questionAudio');
+    const playAudioBtn = document.getElementById('playAudioBtn');
+    const audioBtnLabel = document.getElementById('audioBtnLabel');
+    const questionText = document.getElementById('questionText');
+    const optionsGrid = document.getElementById('optionsGrid');
+    const feedbackBanner = document.getElementById('feedbackBanner');
+    const checkBtn = document.getElementById('checkBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const quizArea = document.getElementById('quizArea');
+    const resultsScreen = document.getElementById('resultsScreen');
+
+    // Carregar pergunta atual
+    function carregarPergunta() {
+        const atual = perguntasAtivas[indiceAtual];
+        opcaoSelecionada = null;
+
+        // Atualizar cabeçalho e progresso
+        questionCounter.textContent = `Questão ${indiceAtual + 1} de ${perguntasAtivas.length}`;
+        progressBar.style.width = `${(indiceAtual / perguntasAtivas.length) * 100}%`;
+
+        // Imagem e Texto
+        questionImage.src = atual.imagem;
+        questionText.textContent = atual.pergunta;
+
+        // Configurar Áudio
+        pararAudio();
+        if (atual.som && atual.som.trim() !== "") {
+            questionAudio.src = atual.som;
+        } else {
+            questionAudio.removeAttribute('src');
+        }
+
+        // Limpar feedback e botões
+        feedbackBanner.className = 'feedback-banner';
+        feedbackBanner.textContent = '';
+        checkBtn.style.display = 'inline-block';
+        checkBtn.disabled = true;
+        nextBtn.style.display = 'none';
+
+        // Criar os 4 botões de resposta
+        optionsGrid.innerHTML = '';
+        atual.opcoes.forEach((textoOpcao, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'option-btn';
+            btn.textContent = textoOpcao;
+            btn.onclick = () => selecionarOpcao(idx, btn);
+            optionsGrid.appendChild(btn);
+        });
+
+        // Tentar reproduzir automaticamente
+        setTimeout(() => tocarSom(), 250);
+    }
+
+    // Reproduzir o ficheiro de som
+    function tocarSom() {
+        const atual = perguntasAtivas[indiceAtual];
+        pararAudio();
+
+        if (atual.som && atual.som.trim() !== "") {
+            playAudioBtn.classList.add('playing');
+            audioBtnLabel.textContent = "A ouvir...";
+            questionAudio.currentTime = 0;
+            questionAudio.play().catch(() => {
+                playAudioBtn.classList.remove('playing');
+                audioBtnLabel.textContent = "Ouvir";
+            });
+        }
+    }
+
+    function pararAudio() {
+        questionAudio.pause();
+        playAudioBtn.classList.remove('playing');
+        audioBtnLabel.textContent = "Ouvir";
+    }
+
+    questionAudio.onended = () => {
+        playAudioBtn.classList.remove('playing');
+        audioBtnLabel.textContent = "Ouvir";
+    };
+
+    playAudioBtn.addEventListener('click', tocarSom);
+
+    // Selecionar uma opção
+    function selecionarOpcao(idx, botaoClicado) {
+        opcaoSelecionada = idx;
+        const todosBotoes = optionsGrid.querySelectorAll('.option-btn');
+        todosBotoes.forEach(b => b.classList.remove('selected'));
+        botaoClicado.classList.add('selected');
+        checkBtn.disabled = false;
+    }
+
+    // Verificar resposta (estilo Lumi)
+    checkBtn.addEventListener('click', () => {
+        if (opcaoSelecionada === null) return;
+
+        const atual = perguntasAtivas[indiceAtual];
+        const todosBotoes = optionsGrid.querySelectorAll('.option-btn');
+        const acertou = (opcaoSelecionada === atual.correta);
+
+        todosBotoes.forEach((btn, idx) => {
+            btn.disabled = true;
+            if (idx === atual.correta) {
+                btn.classList.add('correct');
+                btn.innerHTML = `✔ ${atual.opcoes[idx]}`;
+            } else if (idx === opcaoSelecionada && !acertou) {
+                btn.classList.add('wrong');
+                btn.innerHTML = `✖ ${atual.opcoes[idx]}`;
+            }
+        });
+
+        if (acertou) {
+            certas++;
+            feedbackBanner.textContent = "🌟 Muito bem! Resposta certa!";
+            feedbackBanner.className = "feedback-banner show ok";
+        } else {
+            erradas++;
+            feedbackBanner.textContent = `❌ Ups! A resposta certa era: "${atual.opcoes[atual.correta]}"`;
+            feedbackBanner.className = "feedback-banner show err";
+        }
+
+        historico.push({
+            pergunta: atual.pergunta,
+            acertou: acertou,
+            respostaDada: atual.opcoes[opcaoSelecionada],
+            respostaCerta: atual.opcoes[atual.correta]
+        });
+
+        checkBtn.style.display = 'none';
+        nextBtn.style.display = 'inline-block';
+        nextBtn.textContent = (indiceAtual === perguntasAtivas.length - 1) ? "Ver Resultados 🏆" : "Seguinte ➔";
+    });
+
+    // Avançar para a próxima pergunta ou mostrar resultados
+    nextBtn.addEventListener('click', () => {
+        pararAudio();
+        indiceAtual++;
+        if (indiceAtual < perguntasAtivas.length) {
+            carregarPergunta();
+        } else {
+            mostrarResultados();
+        }
+    });
+
+    // Ecrã final de resultados
+    function mostrarResultados() {
+        progressBar.style.width = '100%';
+        questionCounter.textContent = 'Concluído';
+        quizArea.style.display = 'none';
+        resultsScreen.style.display = 'flex';
+
+        const total = perguntasAtivas.length;
+        document.getElementById('scoreBig').textContent = `${certas} / ${total}`;
+        document.getElementById('totalCorrect').textContent = certas;
+        document.getElementById('totalWrong').textContent = erradas;
+
+        const percentagem = (certas / total) * 100;
+        let estrelas = "⭐";
+        if (percentagem === 100) estrelas = "⭐⭐⭐";
+        else if (percentagem >= 60) estrelas = "⭐⭐";
+        document.getElementById('starsDisplay').textContent = estrelas;
+
+        const reviewList = document.getElementById('reviewList');
+        reviewList.innerHTML = '';
+        historico.forEach((item, i) => {
+            const div = document.createElement('div');
+            div.className = `review-item ${item.acertou ? 'ok' : 'err'}`;
+            div.innerHTML = `
+                <span><strong>${i + 1}.</strong> ${item.pergunta}</span>
+                <span>${item.acertou ? '✔ ' + item.respostaCerta : '✖ ' + item.respostaDada + ' (Certa: ' + item.respostaCerta + ')'}</span>
+            `;
+            reviewList.appendChild(div);
+        });
+    }
+
+    // Reiniciar jogo com nova ordem aleatória
+    document.getElementById('restartBtn').addEventListener('click', () => {
+        perguntasAtivas = baralharArray(perguntas);
+        indiceAtual = 0;
+        certas = 0;
+        erradas = 0;
+        historico = [];
+        resultsScreen.style.display = 'none';
+        quizArea.style.display = 'block';
+        carregarPergunta();
+    });
+
+    // Iniciar
+    perguntasAtivas = baralharArray(perguntas);
+    carregarPergunta();
+</script>
+
+</body>
+</html>
